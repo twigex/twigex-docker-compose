@@ -2,6 +2,9 @@
 
 Keyed to the default `TWIGEX_IMAGE_TAG` in `.env.example`. Newest first.
 
+## [0.17.3] - 2026-11-20
+- App image 0.17.0 → 0.17.3.
+
 ## [0.17.0] - 2026-11-06
 - App image 0.16.0 → 0.17.0.
 - Non-root: the image runs as uid/gid 1000; new `twigex-vol-init`

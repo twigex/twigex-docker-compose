@@ -268,6 +268,10 @@ container running but unused.
 
 Voice and video chat in twigex uses **LiveKit**, a separate media
 server bundled in this compose stack as the `livekit` service.
+The bundled version is already compatible. If you replace it with
+your own LiveKit server (or override `LIVEKIT_IMAGE_TAG`), use
+LiveKit **1.9.10 or newer** — video calls won't connect on older
+versions.
 
 The flow (single-host LAN or single-public-host deployment):
 
