@@ -140,8 +140,6 @@ Edit the value directly in `.env` — each secret is one line:
 #   TWIGEX_REDIS_PASSWORD        shared with redis
 #   TWIGEX_OFFICE_SECRET         shared with eurooffice (JWT_SECRET)
 #   TWIGEX_CHANNEL_SECRET        shared with livekit (LIVEKIT_KEYS)
-#   TWIGEX_COLLIMATO_CUBE_API_SECRET          shared with cube-api
-#   TWIGEX_COLLIMATO_CUBE_CALLBACK_SECRET     shared with cube-api
 #   TWIGEX_SERVER_ENCRYPT_KEY    32 hex chars — openssl rand -hex 16
 #                                ⚠ rotating invalidates encrypted DB data
 
@@ -168,9 +166,6 @@ apply a rotated DB password to an existing stack, also run:
 | `twigex`       | The twigex app itself (port 3000).                            |
 | `mariadb`      | The app's database.                                           |
 | `redis`        | Cache, sessions.                                              |
-| `cube-router`  | Analytics query routing (Cube.js).                            |
-| `cube-worker-1`| Analytics storage worker.                                     |
-| `cube-api`     | Analytics REST + GraphQL API (internal port 4000).            |
 | `eurooffice`   | The document server (port 9980 → 80). See "How the office editor works" below. |
 | `livekit`      | Voice / video chat media server (signaling on 7880, ICE on TCP 7881 + UDP 7882, TURN relay on UDP 50000-50100). See "How chat works" below. |
 
@@ -517,11 +512,9 @@ For those, run a Kubernetes-based deployment.
 ## Files
 
 ```
-├── docker-compose.yml   the entire stack (8 services, 7 volumes)
+├── docker-compose.yml   the entire stack (5 services, 5 volumes)
 ├── generate-secrets.sh  one-shot secret generator (run before first boot)
 ├── .env.example         template for .env — every configurable value
-├── cube.js              Cube.js runtime config (fetches analytics
-│                        schemas from the app — rarely edited)
 ├── livekit.yaml         LiveKit media-server config (ports/TURN; keys come from .env)
 ├── INSTALLATION.md      step-by-step first install
 ├── SECURITY.md          security policy + full secret inventory

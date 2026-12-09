@@ -26,7 +26,7 @@ Thanks for helping improve the twigex single-node Docker Compose stack!
 
 3. **Paired secrets are single `.env` variables.** Several values are
    consumed by two services (office JWT, LiveKit key, Redis password,
-   Cube auth, MariaDB app password). See the invariants table in
+   MariaDB app password). See the invariants table in
    [`AGENTS.md`](AGENTS.md) before touching anything secret-related.
 4. **Keep docs in sync.** Any env var, port, secret, or image tag change
    must be reflected in `README.md` (and `SECURITY.md` for secret

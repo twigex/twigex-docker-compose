@@ -8,7 +8,7 @@ For the full configuration reference, see
 
 - Linux host with Docker Engine 20.10+ and the Compose v2 plugin
   (`docker compose version` must work). Rootless or root — either works.
-- ~4 GB RAM free (app + MariaDB + Redis + Cube + EuroOffice + LiveKit).
+- ~4 GB RAM free (app + MariaDB + Redis + EuroOffice + LiveKit).
 - Outbound internet to pull images from `ghcr.io`, Docker Hub, and
   `livekit/` (LiveKit images).
 - No ports already bound on the host for: **3000/tcp** (app),
@@ -126,15 +126,15 @@ docker compose up -d
 # — the `twigex_` project prefix is prepended) and survives.
 ```
 
-All image tags are `.env` variables (`TWIGEX_IMAGE_TAG`, `CUBE_IMAGE_TAG`,
-`CUBESTORE_IMAGE_TAG`, `MARIADB_IMAGE_TAG`, `REDIS_IMAGE_TAG`,
+All image tags are `.env` variables (`TWIGEX_IMAGE_TAG`,
+`MARIADB_IMAGE_TAG`, `REDIS_IMAGE_TAG`,
 `EUROOFFICE_IMAGE_TAG`, `LIVEKIT_IMAGE_TAG`) with defaults baked into
 `docker-compose.yml`. Upgrading means bumping the tag in `.env` (read
 [CHANGELOG.md](CHANGELOG.md) first — breaking changes are documented
 per version), then
 `docker compose pull && docker compose up -d`. Take a backup first (see
 `README.md` → "Backups"). The app image is currently
-`ghcr.io/twigex/twigex-ee` at tag `${TWIGEX_IMAGE_TAG:-0.17.3}`.
+`ghcr.io/twigex/twigex-ee` at tag `${TWIGEX_IMAGE_TAG:-0.18.0}`.
 
 > **LiveKit:** the bundled `LIVEKIT_IMAGE_TAG` (1.13.5) is already
 > compatible. If you bump it or point `TWIGEX_CHANNEL_HOST` at an

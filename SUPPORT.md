@@ -28,8 +28,7 @@ docker compose ps
 
 # 3. Logs from the failing service (default all)
 docker compose logs --no-color --tail=100 twigex
-#    repeat for the relevant service: mariadb, redis, cube-api,
-#    cube-router, cube-worker-1, eurooffice, livekit
+#    repeat for the relevant service: mariadb, redis, eurooffice, livekit
 
 # 4. Config as Docker actually parsed it (REDACT SECRETS before posting!)
 docker compose config
