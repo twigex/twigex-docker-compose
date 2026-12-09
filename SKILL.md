@@ -2,8 +2,8 @@
 
 > Skill for agents operating or troubleshooting this repository's stack.
 > Assumed context: the stack is defined in `docker-compose.yml`
-> (8 services: twigex, mariadb, redis, cube-router, cube-worker-1,
-> cube-api, eurooffice, livekit). Read `README.md` for the full
+> (5 services: twigex, mariadb, redis, eurooffice, livekit).
+> Read `README.md` for the full
 > configuration reference before making changes.
 
 ## When to use
@@ -76,8 +76,6 @@ Known failure signatures:
   `JWT_SECRET`, or `TWIGEX_OFFICE_HOST` not browser-reachable.
 - **Chat audio missing** → UDP 7882 and/or 50000–50100 not forwarded; UDP
   is mandatory for WebRTC audio.
-- **Cube stack stuck starting** → check the router first —
-  worker and api `depends_on` it.
 
 ### Rotate secrets
 
