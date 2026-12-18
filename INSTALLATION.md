@@ -134,7 +134,7 @@ All image tags are `.env` variables (`TWIGEX_IMAGE_TAG`,
 per version), then
 `docker compose pull && docker compose up -d`. Take a backup first (see
 `README.md` → "Backups"). The app image is currently
-`ghcr.io/twigex/twigex-ee` at tag `${TWIGEX_IMAGE_TAG:-0.18.0}`.
+`ghcr.io/twigex/twigex-ee` at tag `${TWIGEX_IMAGE_TAG:-0.19.0}`.
 
 > **LiveKit:** the bundled `LIVEKIT_IMAGE_TAG` (1.13.5) is already
 > compatible. If you bump it or point `TWIGEX_CHANNEL_HOST` at an

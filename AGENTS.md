@@ -2,16 +2,15 @@
 
 This is a single-node Docker Compose stack for the **twigex** product. The
 whole stack lives in `docker-compose.yml`; supporting config is
-`cube.js` (Cube.js schema) and `livekit.yaml` (LiveKit media
+`livekit.yaml` (LiveKit media
 server). Docs for humans live in `README.md` — read it before
 changing anything: it is the source of truth for how the services connect.
 
 ## Layout
 
 ```
-├── docker-compose.yml   the entire stack (8 services, 7 volumes)
+├── docker-compose.yml   the entire stack (5 services, 5 volumes)
 ├── generate-secrets.sh  one-shot secret rotation (paired secrets in sync)
-├── cube.js              analytics schema (Cube.js runtime config — rarely edited)
 ├── livekit.yaml         LiveKit media-server config
 └── README.md            setup, configuration, operational notes
 ```
@@ -38,7 +37,6 @@ Several secrets are **single `.env` variables consumed by two services**
 | Office JWT | `TWIGEX_OFFICE_SECRET` | `JWT_SECRET` (eurooffice) | |
 | LiveKit auth | `TWIGEX_CHANNEL_SECRET` (+ `TWIGEX_CHANNEL_KEY`) | `LIVEKIT_KEYS` (livekit) | Key name is the literal `key` |
 | Redis password | `TWIGEX_REDIS_PASSWORD` | same name on `redis` svc (read by `redis-server --requirepass`) | |
-| Cube auth | `TWIGEX_COLLIMATO_CUBE_API_SECRET` / `_CALLBACK_SECRET` | `CUBEJS_API_SECRET` / `CUBE_CALLBACK_SECRET` (cube-api) | |
 | MariaDB app password | `TWIGEX_DB_PASSWORD` | `MARIADB_PASSWORD` (mariadb) | **One-time-set**: baked into the DB on first init. Rotating needs an `ALTER USER` too (README → "Manual rotation"). |
 
 `MARIADB_ROOT_PASSWORD` can be rotated freely. Default for all secrets is
@@ -68,9 +66,6 @@ it over hand-editing single sides.
   office editing; office needs the host's LAN IP or a domain. Defaults
   are `localhost` (same-host first boot); LAN/public variants are in
   `README.md` → "Self-hosting".
-- **Cubestore images are bare** (no curl/wget/nc) — remember this if
-  adding probes or debug tooling. Worker port
-  9001 is cluster protocol, not HTTP.
 - **`TWIGEX_SERVER_ENCRYPT_KEY`** must be exactly 32 hex chars
   (`openssl rand -hex 16` works).
 
@@ -80,7 +75,7 @@ it over hand-editing single sides.
 2. Validate before proposing: `docker compose config -q`
    (and `docker compose config` to eyeball interpolation).
 3. Don't bump image tags casually — current app image is
-   ghcr.io/twigex/twigex-ee:0.18.0.
+   ghcr.io/twigex/twigex-ee:0.19.0.
 4. Keep `README.md` accurate: any env var, port, or secret change
    must be reflected there (and in SECURITY.md's secret inventory when
    secrets change).

@@ -2,6 +2,9 @@
 
 Keyed to the default `TWIGEX_IMAGE_TAG` in `.env.example`. Newest first.
 
+## [0.19.0] - 2026-12-18
+- App image 0.18.0 → 0.19.0.
+
 ## [0.18.0] - 2026-11-20
 - App image 0.17.3 → 0.18.0.
 - Removed the Cube.js analytics stack (`cube-router`, `cube-worker-1`,
